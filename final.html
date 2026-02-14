@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just for You 💖</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        font-size: 34px;
+        animation: hearts 7s linear infinite;
+        opacity: 0.9;
+        filter: drop-shadow(0 0 8px rgba(255,0,100,0.7));
+    }
+
+    @keyframes hearts {
+        0% {
+            transform: translateY(110vh) scale(0.8);
+            opacity: 0;
+        }
+        20% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh) scale(1.4);
+            opacity: 0;
+        }
+    }
+
+    .card {
+        background: linear-gradient(
+            135deg,
+            rgba(255,255,255,0.97),
+            rgba(255,235,240,0.97)
+        );
+        padding: 45px 30px;
+        border-radius: 32px;
+        text-align: center;
+        width: 90%;
+        max-width: 380px;
+        box-shadow: 0 25px 55px rgba(0,0,0,0.28);
+        animation: cardIn 0.9s ease forwards;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* BIG love symbol */
+    .big-love {
+        font-size: 70px;
+        margin-bottom: 10px;
+        animation: pulse 1.8s infinite;
+        filter: drop-shadow(0 0 12px rgba(255,77,109,0.7));
+    }
+
+    h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 30px;
+        margin-bottom: 18px;
+        background: linear-gradient(90deg, #ff4d6d, #ff758f);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: fadeUp 1s ease forwards;
+    }
+
+    p {
+        font-size: 17px;
+        margin: 10px 0;
+        color: #444;
+        animation: fadeUp 1.1s ease forwards;
+    }
+
+    p strong {
+        color: #ff4d6d;
+    }
+
+    .rose {
+        font-size: 55px;
+        margin-top: 18px;
+        animation: float 2.5s ease-in-out infinite;
+    }
+
+    /* Animations */
+    @keyframes cardIn {
+        0% { transform: scale(0.7); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+        0% { opacity: 0; transform: translateY(15px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-14px); }
+        100% { transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.12); }
+        100% { transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- BIG floating hearts (bright & colorful) -->
+<span class="heart" style="left:5%;">💖</span>
+<span class="heart" style="left:20%; animation-delay:1s;">💗</span>
+<span class="heart" style="left:40%; animation-delay:2s;">💞</span>
+<span class="heart" style="left:60%; animation-delay:3s;">💓</span>
+<span class="heart" style="left:80%; animation-delay:4s;">💘</span>
+
+<div class="card">
+    <div class="big-love">❤️</div>
+
+    <h1>Hehe 😌💖</h1>
+
+    <p><strong>YES click chesav kabatti cheppali…</strong></p>
+    <p>Nuvvu kaadante naa heart accept cheyyadu 😌💖</p>
+
+    <p style="margin-top:14px;"><strong>Nuvve naa lavvu…</strong></p>
+    <p>Teesuko ee puvvu 🌹</p>
+
+    <div class="rose">🌹</div>
+</div>
+
+</body>
+</html>

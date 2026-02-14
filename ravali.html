@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        overflow: hidden;
+        background:
+            linear-gradient(rgba(255,154,158,0.6), rgba(250,208,196,0.6)),
+            url("k.png");
+        background-size: cover;
+        background-position: center;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.93);
+        backdrop-filter: blur(6px);
+        padding: 30px 20px;
+        border-radius: 22px;
+        text-align: center;
+        width: 90%;
+        max-width: 360px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+        color: #ff4d6d;
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 110px;
+    }
+
+    button {
+        padding: 12px 26px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        position: absolute;
+    }
+
+    #yes {
+        background: #ff4d6d;
+        color: white;
+        left: 20%;
+    }
+
+    #no {
+        background: #ccc;
+        color: black;
+        left: 55%;
+    }
+
+    /* Shake animation */
+    @keyframes shake {
+        0% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        50% { transform: translateX(5px); }
+        75% { transform: translateX(-5px); }
+        100% { transform: translateX(0); }
+    }
+
+    .shake {
+        animation: shake 0.4s;
+    }
+
+    .dare {
+        display: none;
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+        color: #ff1e56;
+        animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.6); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Will you be my Valentine forever? 💕</h1>
+
+    <div class="buttons">
+        <button id="yes">Yes 💖</button>
+        <button id="no">No 😜</button>
+    </div>
+
+    <div class="dare" id="dareMsg">
+        How dare you 😤<br>
+        Musukoni YES kottu 💖
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const dareMsg = document.getElementById("dareMsg");
+
+    let attempts = 0;
+
+    function moveNo() {
+        attempts++;
+
+        if (attempts < 3) {
+            const maxX = window.innerWidth < 480 ? 160 : 220;
+            const maxY = window.innerWidth < 480 ? 50 : 80;
+
+            noBtn.style.left = Math.random() * maxX + "px";
+            noBtn.style.top = Math.random() * maxY + "px";
+        } else {
+            noBtn.classList.add("shake");
+            setTimeout(() => {
+                noBtn.style.display = "none";
+                dareMsg.style.display = "block";
+            }, 400);
+        }
+    }
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("click", moveNo);
+
+    yesBtn.addEventListener("click", () => {
+        window.location.href = "final.html";
+    });
+</script>
+
+</body>
+</html>
